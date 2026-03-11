@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Best Friend Hadi 💪</title>
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(to bottom, #111, #222);
+  color: #fff;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+header {
+  font-size: 7vw;
+  color: #00ff9f;
+  font-weight: bold;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+#gameArea {
+  position: relative;
+  width: 90vw;
+  height: 60vh;
+  border: 2px solid #00ff9f;
+  border-radius: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: #111;
+}
+
+#floatingIcon {
+  position: absolute;
+  width: 120px;
+  height: 50px;
+  background: #00ff9f;
+  color: #111;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  border-radius: 12px;
+  cursor: pointer;
+  user-select: none;
+  transition: left 0.1s ease, top 0.1s ease;
+  animation: pulse 1.5s infinite alternate;
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+  100% { transform: scale(1); }
+}
+
+#note {
+  display: none;
+  text-align: center;
+  font-size: 5vw;
+  color: #fffa65;
+  padding: 15px;
+  border: 2px solid #fffa65;
+  border-radius: 10px;
+  background: rgba(0,0,0,0.8);
+  max-width: 90%;
+  margin-top: 20px;
+  position: relative;
+  z-index: 2;
+}
+
+.balloon {
+  position: absolute;
+  width: 30px;
+  height: 50px;
+  border-radius: 50% 50% 50% 50%;
+  bottom: -60px;
+  opacity: 0.8;
+  animation: floatUp linear infinite;
+}
+
+@keyframes floatUp {
+  0% { transform: translateY(0) rotate(0deg); opacity: 0.8;}
+  100% { transform: translateY(-120vh) rotate(360deg); opacity: 0;}
+}
+</style>
+</head>
+<body>
+
+<header>Best Friend Hadi 💪</header>
+
+<div id="gameArea">
+  <div id="floatingIcon">Click Here</div>
+</div>
+
+<div id="note">
+  Hadi tu dost nhi bhai he apna ok meri baaton ka bura na mna kr baaki maza bara ata he tujhe tapane mein <br><br>
+  <strong>I luv youhhh</strong>
+</div>
+
+<script>
+const icon = document.getElementById('floatingIcon');
+const area = document.getElementById('gameArea');
+const note = document.getElementById('note');
+
+let clickCount = 0;
+
+// Initial position
+icon.style.left = (area.clientWidth/2 - icon.offsetWidth/2) + 'px';
+icon.style.top = (area.clientHeight/2 - icon.offsetHeight/2) + 'px';
+
+// Function to move icon to random position within the game area
+function moveIcon() {
+  const maxX = area.clientWidth - icon.offsetWidth;
+  const maxY = area.clientHeight - icon.offsetHeight;
+  const x = Math.random() * maxX;
+  const y = Math.random() * maxY;
+  icon.style.left = x + 'px';
+  icon.style.top = y + 'px';
+}
+
+// Create balloons
+function createBalloons(num) {
+  for (let i = 0; i < num; i++) {
+    const balloon = document.createElement('div');
+    balloon.className = 'balloon';
+    balloon.style.backgroundColor = `hsl(${Math.random()*360}, 80%, 60%)`;
+    balloon.style.left = Math.random() * 90 + 'vw';
+    balloon.style.animationDuration = (5 + Math.random()*5) + 's';
+    balloon.style.animationDelay = Math.random()*2 + 's';
+    document.body.appendChild(balloon);
+  }
+}
+
+// Move icon **on mouseover or tap**
+icon.addEventListener('mouseover', () => {
+  if (clickCount < 3) moveIcon();
+});
+
+icon.addEventListener('touchstart', () => {
+  if (clickCount < 3) moveIcon();
+});
+
+// Track clicks
+icon.addEventListener('click', (e) => {
+  clickCount++;
+  if (clickCount >= 3) {
+    note.style.display = 'block';
+    icon.style.background = '#fffa65';
+    icon.style.color = '#111';
+    icon.style.cursor = 'default';
+    icon.style.animation = 'none';
+    createBalloons(30);
+  }
+});
+
+// Keep icon inside area on resize
+window.addEventListener('resize', () => {
+  const maxX = area.clientWidth - icon.offsetWidth;
+  const maxY = area.clientHeight - icon.offsetHeight;
+  if (icon.offsetLeft > maxX) icon.style.left = maxX + 'px';
+  if (icon.offsetTop > maxY) icon.style.top = maxY + 'px';
+});
+</script>
+
+</body>
+</html>
